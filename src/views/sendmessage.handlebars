@@ -1,0 +1,22 @@
+<div class="container message">
+    <h1 class="tittle mesage__title">Gửi tin nhắn</h1>
+    <form action="/notification/sendmessagesuccess" method="post">
+        <div class="form__row form__sendmessage">
+            <label for="">Tiêu Đề</label>
+            <input type="text" name="tittle">
+
+        </div>
+        {{#each userIds}}
+        <input type="hidden" name="userIds[]" value={{this}}>
+        {{/each}}
+
+        <div class="form__row form__sendmessage">
+            <label for="">Nội Dung</label>
+            <textarea name="content" id=""></textarea>
+
+        </div>
+        <div class="form__row">
+            <button type="submit" class="btn form__btn">Gửi Thông Báo</button>
+        </div>
+    </form>
+</div>

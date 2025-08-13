@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE `Bill` ADD COLUMN `sentToken` VARCHAR(191) NOT NULL DEFAULT '';

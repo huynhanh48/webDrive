@@ -1,0 +1,146 @@
+<div class="cart container">
+    <h1 class="tittle cart__tittle">Thanh toán giỏ hàng của <span>{{user.username}}</span> </h1>
+    <div class="cart__table">
+        <table>
+            <thead>
+                <tr>
+                    <th>Khoá Học</th>
+                    <th> Giá Khoá Học</th>
+                    <th>Xoá</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each data}}
+                <tr>
+                    <td class="table__tittle">{{this.course.tittle}}</td>
+                    <td class="table__tittle" id="price">{{this.course.price}}</td>
+                    <td class="table__tittle">
+                        <form action="/cart/store/delete" method="post">
+                            <input type="hidden" name="id" value={{this.course.id}}>
+                            <button type="submit" class="table__btn"><svg xmlns="http://www.w3.org/2000/svg" width="36"
+                                    height="36" viewBox="0 0 16 16">
+                                    <path fill="currentColor" fill-rule="evenodd"
+                                        d="M5.75 3V1.5h4.5V3h-4.5Zm-1.5 0V1a1 1 0 0 1 1-1h5.5a1 1 0 0 1 1 1v2h2.5a.75.75 0 0 1 0 1.5h-.365l-.743 9.653A2 2 0 0 1 11.148 16H4.852a2 2 0 0 1-1.994-1.847L2.115 4.5H1.75a.75.75 0 0 1 0-1.5h2.5Zm-.63 1.5h8.76l-.734 9.538a.5.5 0 0 1-.498.462H4.852a.5.5 0 0 1-.498-.462L3.62 4.5Z"
+                                        clip-rule="evenodd" />
+                                </svg></button>
+                        </form>
+                    </td>
+                </tr>
+                {{/each}}
+
+            </tbody>
+
+        </table>
+        <div class="cart__pay">
+            <form action="/pay/update" method="post">
+                <input class="input__cart" type="text" name="hotell" placeholder="Nhập số điện thoại...">
+                <input class="totalprice" name="price" type="hidden" value="">
+                {{#each data}}
+                <input type="hidden" name="courses[]" value="{{this.course.id}}">
+                {{/each}}
+                <input type="submit" class="cart__btn btn" value="Thanh Toán">
+            </form>
+
+        </div>
+        <div class="online__pay hidden ">
+            <div class="online__pay-left">
+                <div class="count__down"></div>
+            </div>
+            <div class="online__pay-right">
+                <img decoding="async" id="img_qr_code" class="img-fluid rounded"
+                    src='https://qr.sepay.vn/img?acc=107877010522&amp;bank=VietinBank&amp;amount={{price}}&amp;des=SEVQR+{{token}}&amp;template=compact'
+                    alt="QR Code">
+
+            </div>
+        </div>
+        <form id="form__success" action="/pay/success" method="post">
+            <input name="token" type="hidden" value='{{token}}'>
+            {{#each data}}
+            <input type="hidden" name="courses[]" value="{{this.course.id}}">
+            {{/each}}
+        </form>
+    </div>
+</div>
+<script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const img_qr_code = document.getElementById("img_qr_code");
+    const onlinePayRight = document.querySelector(".online__pay-right");
+    const online__pay = document.querySelector(".online__pay")
+
+    function countDown() {
+        online__pay.classList.remove("hidden")
+        let timeLeft = 5 * 60;
+
+        const countdownElement = document.querySelector('.count__down');
+
+        if (countdownElement) {
+            const timer = setInterval(async () => {
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                countdownElement.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+
+                timeLeft--;
+
+                if (timeLeft % 5 === 0) {
+                    try {
+                        const res = await fetch('http://localhost:3000/pay/transactions');
+                        const data = await res.json();
+                        if (data.status == 200) {
+                            const transactions = data.transactions;
+                            const matchContent = transactions.some(value => {
+                                return value.transaction_content.includes(urlParams.get("token"))
+                            })
+                            if (matchContent) {
+                                const formSuccess = document.getElementById("form__success");
+                                if (formSuccess) {
+                                    const inputSuccess = formSuccess.querySelector("input");
+                                    if (inputSuccess) {
+                                        inputSuccess.value = urlParams.get("token");
+                                        formSuccess.submit();
+                                    }
+                                }
+                            }
+                        }
+                    } catch (error) {
+                        console.error('Lỗi gọi API:', error);
+                    }
+                }
+
+                if (timeLeft < 0) {
+                    clearInterval(timer);
+                    countdownElement.textContent = 'Hết giờ!';
+                }
+            }, 1000);
+        }
+    }
+
+    let totalPrice = 0;
+    function formatPrice(priceText) {
+        const raw = String(priceText).replace(/\D/g, ""); // loại bỏ ký tự không phải số
+        return raw.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+    const price = document.querySelectorAll("#price");
+    price.forEach((value) => {
+        totalPrice += Number(value.innerText)
+        value.innerText = formatPrice(value.innerText)
+    })
+    const inputPrice = document.querySelector(".totalprice");
+    inputPrice.value = totalPrice
+
+
+    if (urlParams.size != 0) {
+        const hotell = urlParams.get('hotell');
+        const price = urlParams.get('price');
+        const courses = urlParams.getAll('courses');
+        const onlinePay = document.querySelector(".online__pay");
+        if (onlinePay) {
+            const onlinePay = document.querySelector(".online__pay");
+            onlinePay.classList.remove("hidden")
+            countDown();
+
+        }
+
+    }
+
+
+</script>

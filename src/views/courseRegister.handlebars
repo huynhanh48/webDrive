@@ -1,0 +1,42 @@
+<div class="course container">
+    <h1 class="course__tittle tittle">Khoá khoá học đã đăng ký</h1>
+    <div href="#!" class="course__list">
+
+        {{#each Courses}}
+        <div class="course__item">
+            <div class="course__item-img">
+                <img src={{this.hrefImg}} alt={{this.slug}}>
+            </div>
+            <div class="course__item-content">
+                <b class="course__item-tittle">{{this.tittle}}</b>
+                <p class="course__item-description">{{this.description}}</p>
+                <div class="course__item-row">
+                    <p class="course__item-price">{{this.price}}</p>
+                    <form action="/cart/add" method="post">
+                        <input type="hidden" name="courseId" value="{{this.id}}">
+                        <input type="hidden" name="tittle" value="{{this.tittle}}">
+                        <input type="hidden" name="price" value="{{this.price}}">
+                        <input disabled type="submit" class="btn course__btn-success course__btn" value="Đã Mua">
+                    </form>
+
+
+                </div>
+
+            </div>
+        </div>
+        {{/each}}
+
+    </div>
+</div>
+<script>
+    function formatPrice(priceText) {
+        const raw = String(priceText).replace(/\D/g, ""); // loại bỏ ký tự không phải số
+        return raw.replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "đ";
+    }
+    const price = document.querySelectorAll(".course__item-price");
+    price.forEach((value) => {
+        value.innerText = formatPrice(value.innerText)
+    })
+
+
+</script>

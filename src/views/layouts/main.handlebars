@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <link rel="stylesheet" href="/css/app.css">
+    <link rel="stylesheet" href="/css/reponsive.css">
+    <title>Dak Lak</title>
+</head>
+
+<body>
+
+    {{>header}}
+    <main>
+        {{{body}}}
+    </main>
+    {{>footer}}
+
+    <!-- Swiper JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- JQuery-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+        integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        const news = $(".news");
+        news.addClass("hidden");
+        $(".bell").click(() => {
+            news.toggleClass("hidden");
+        });
+        document.addEventListener("DOMContentLoaded", function () {
+            const swiper = new Swiper('.swiper', {
+                direction: 'horizontal',
+                loop: true,
+                autoplay: {
+                    delay: 3000,
+                    disableOnInteraction: false,
+                },
+
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                },
+
+                scrollbar: {
+                    el: '.swiper-scrollbar',
+                },
+            });
+        });
+
+        const profile = document.querySelector(".header__profile.profile-2");
+        const profileList = profile.querySelector(".profile__list");
+        profile.addEventListener("click", (e) => {
+            e.stopPropagation();
+            profileList.classList.toggle("hidden");
+        })
+        profileList.addEventListener("click", (e) => {
+            e.stopPropagation();
+        });
+        /*mega menu*/
+        const menu = document.getElementById("dropmenu");
+        const menudrop = document.querySelector(".menu__mega");
+        menu.addEventListener("click", (e) => {
+            menudrop.classList.toggle("hidden")
+        })
+        /* ----------jquery-------------- */
+        const checkboxAll = $('#checkboxAll')
+        const userIds = $('input[name="userIds[]"]')
+        checkboxAll.change((function () {
+            const isCheckedAll = $(this).prop("checked")
+            userIds.prop("checked", isCheckedAll)
+        }))
+        userIds.change((function () {
+            const isCheckALlUser = userIds.length === $('input[name="userIds[]"]:checked').length;
+            checkboxAll.prop("checked", isCheckALlUser)
+        }))
+
+
+    </script>
+</body>
+
+
+</html>

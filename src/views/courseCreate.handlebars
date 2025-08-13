@@ -1,0 +1,29 @@
+<div class="courseCreate container">
+    <div class=".courseCreate__top">
+        <h1 class="courseCreate__tittle">Tao Khoa Hoc</h1>
+    </div>
+    <div class="courseCreate__bottom">
+        <form action="/course/create/profile" method="post" enctype="multipart/form-data">
+            <div class="form__row">
+                <label for="" class="form__label">Tiêu đề khoá học</label>
+                <input type="text" name="tittle" placeholder="Nhập tiêu đề khoá học..." class="form__input">
+            </div>
+            <div class="form__row">
+                <label for="" class="form__label">Giá khoá học</label>
+                <input type="text" name="price" placeholder="Nhập giá khoá học..." class="form__input">
+            </div>
+            <div class="form__row">
+                <label for="" class="form__label">Mô tả khoá học</label>
+                <textarea name="description" placeholder="Nội dung khoá học..." class="form__text" id=""></textarea>
+            </div>
+            <div class="form__row">
+                <input type="file" name="avatar" class="form-control-file">
+            </div>
+            <div class="form__row">
+                <input class="btn form__btn" type="submit" value="Gửi">
+            </div>
+
+        </form>
+    </div>
+
+</div>

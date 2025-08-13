@@ -1,0 +1,77 @@
+<div class="container notification">
+    <h1 class="tittle notification__title">Danh sách học viên</h1>
+    <form action="/notification/sendmessage" method="post">
+        <div class="notification__row">
+            <div class="notification__tick">
+                <input type="checkbox" name="all" id="checkboxAll">
+                <span>Chọn tất cả</span>
+            </div>
+            <button type="submit" class="btn btn__notifi">Gửi Tin Nhắn</button>
+        </div>
+        <div class="table__notifi">
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>STT</th>
+                        <th>Tên</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each (increaStt data.pagingation.data)}}
+                    <tr>
+                        <td class="table__column checkbox">
+                            <input type="checkbox" name="userIds[]" id="checkboxstt" value={{this.id}}>
+                        </td>
+                        <td class="table__column">{{this.id}}</td>
+                        <td class="table__column">{{this.username}}</td>
+                        <td class="table__column">{{this.email}}</td>
+                    </tr>
+                    {{/each}}
+
+                </tbody>
+            </table>
+        </div>
+    </form>
+    <div class="pagingation">
+        <a href="" class="pagingation__prev">Prev</a>
+        {{#each data.pagingation.pages}}
+        {{#if (compare ../data.currentPage this)}}
+        <a href="" class="pagingation__link active">{{this}}</a>
+        {{else}}
+        <a href="" class="pagingation__link">{{this}}</a>
+        {{/if}}
+        {{/each}}
+        <a href="" class="pagingation__next">Next</a>
+
+    </div>
+
+</div>
+
+<script>
+    const pagingation = {{{ json  data.pagingation }}}
+    const url = new URL(window.location.href);
+
+    const pagingations = document.querySelectorAll(".pagingation__link")
+    pagingations.forEach((item, index) => {
+        url.searchParams.set("page", index + 1);
+        item.href = url.toString();
+    })
+    const prevBtn = document.querySelector(".pagingation__prev");
+    const nextBtn = document.querySelector(".pagingation__next");
+    if (pagingation.prev) {
+        url.searchParams.set("page", pagingation.prev);
+        prevBtn.href = url.toString();
+    } else {
+        prevBtn.classList.add("disabled");
+        prevBtn.href = "javascript:void(0)";
+    }
+    if (pagingation.next) {
+        url.searchParams.set("page", pagingation.next);
+        nextBtn.href = url.toString();
+    } else {
+        nextBtn.classList.add("disabled");
+        nextBtn.href = "javascript:void(0)";
+    }
+</script>

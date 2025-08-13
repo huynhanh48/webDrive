@@ -1,0 +1,107 @@
+<div class="container statistical">
+    <h1 class="tittle statistical__tittle">Thống Kê</h1>
+    <form action="/statistical" method="get">
+        <div class="notification__row">
+            <button type="submit" name="types" value="contact" class="btn btn__notifi">
+                Liên hệ
+            </button>
+
+            <button type="submit" name="types" value="bill" class="btn btn__notifi">
+                Hóa đơn
+            </button>
+        </div>
+        {{#if (compare data.types 'contact')}}
+        <div class="table__notifi">
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>stt</th>
+                        <th>Email</th>
+                        <th>SDT</th>
+                        <th>Ngày</th>
+                        <th>Thông tin</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each (increaStt data.pagingation.data)}}
+                    <tr>
+                        <td class="table__column">{{this.stt}}</td>
+                        <td class="table__column">{{this.email}}</td>
+                        <td class="table__column">{{this.phone}}</td>
+                        <td class="table__column">{{formatDate this.updatedAt "DD/MM/YYYY HH:mm"}}</td>
+                        <td class="table__column">{{this.information}}</td>
+                    </tr>
+                    {{/each}}
+
+                </tbody>
+            </table>
+        </div>
+        {{else}}
+        <div class="table__notifi">
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>stt</th>
+                        <th>Email</th>
+                        <th>SDT</th>
+                        <th>Tiền</th>
+                        <th>Trạng thái</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each (increaStt data.pagingation.data)}}
+                    <tr>
+                        <td class="table__column">{{this.stt}}</td>
+                        <td class="table__column">{{this.Author.email}}</td>
+                        <td class="table__column">{{this.hotell}}</td>
+                        <td class="table__column">{{this.total}}</td>
+                        <td class="table__column">{{ status this.isPay}}</td>
+                    </tr>
+                    {{/each}}
+
+                </tbody>
+            </table>
+        </div>
+        {{/if}}
+    </form>
+    <div class="pagingation">
+        <a href="" class="pagingation__prev">Prev</a>
+        {{#each data.pagingation.pages}}
+        {{#if (compare ../data.currentPage this)}}
+        <a href="" class="pagingation__link active">{{this}}</a>
+        {{else}}
+        <a href="" class="pagingation__link">{{this}}</a>
+        {{/if}}
+        {{/each}}
+        <a href="" class="pagingation__next">Next</a>
+
+    </div>
+
+</div>
+<script>
+    const pagingation = {{{ json  data.pagingation }}}
+    const url = new URL(window.location.href);
+
+    const pagingations = document.querySelectorAll(".pagingation__link")
+    pagingations.forEach((item, index) => {
+        url.searchParams.set("page", index + 1);
+        item.href = url.toString();
+    })
+    console.log(pagingation)
+    const prevBtn = document.querySelector(".pagingation__prev");
+    const nextBtn = document.querySelector(".pagingation__next");
+    if (pagingation.prev) {
+        url.searchParams.set("page", pagingation.prev);
+        prevBtn.href = url.toString();
+    } else {
+        prevBtn.classList.add("disabled");
+        prevBtn.href = "javascript:void(0)";
+    }
+    if (pagingation.next) {
+        url.searchParams.set("page", pagingation.next);
+        nextBtn.href = url.toString();
+    } else {
+        nextBtn.classList.add("disabled");
+        nextBtn.href = "javascript:void(0)";
+    }
+</script>
